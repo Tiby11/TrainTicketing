@@ -1,6 +1,5 @@
 # 🚂 TrainTicket RO — Java Spring Boot Train Ticketing Application
 
-A production-ready train ticketing system built with Java 17, Spring Boot 3, Spring Data JPA, H2 (in-memory), and Thymeleaf + Bootstrap 5.
 
 ---
 
