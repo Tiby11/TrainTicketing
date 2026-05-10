@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="fragments/head :: head('My Bookings')"></head>
+<body>
+<nav th:replace="fragments/nav :: nav('mybookings')"></nav>
+<main class="flex-grow-1">
+<div class="container my-5" style="max-width:480px;">
+    <h2 class="tt-card-title mb-4"><i class="bi bi-ticket-perforated me-2 text-accent"></i>Look Up My Bookings</h2>
+    <div class="tt-card">
+        <form th:action="@{/booking/lookup/result}" method="get">
+            <div class="mb-3">
+                <label class="form-label">Your Email Address</label>
+                <input type="email" name="email" class="form-control" placeholder="you@example.com" required/>
+            </div>
+            <button type="submit" class="btn btn-tt-primary w-100"><i class="bi bi-search me-2"></i>Find My Bookings</button>
+        </form>
+    </div>
+</div>
+</main>
+<footer th:replace="fragments/nav :: footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

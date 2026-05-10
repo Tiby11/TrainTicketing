@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="fragments/head :: head('Book Tickets')"></head>
+<body>
+<nav th:replace="fragments/nav :: nav('home')"></nav>
+<main class="flex-grow-1">
+<div class="container my-5" style="max-width:640px;">
+    <h2 class="tt-card-title mb-4"><i class="bi bi-ticket-perforated me-2 text-accent"></i>Book Tickets</h2>
+
+    <div th:if="${bookingError}" class="alert-tt-danger p-3 mb-4">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${bookingError}"></span>
+    </div>
+    <div th:if="${surchargeActive}" class="alert-tt p-3 mb-4">
+        <i class="bi bi-graph-up-arrow me-2 text-accent"></i>
+        <strong>Dynamic Pricing Active:</strong> This train is nearly full (&lt;20% capacity).
+        A 15% surcharge applies. Price: <strong th:text="${#numbers.formatDecimal(effectivePrice,1,2) + ' RON'}"></strong>
+    </div>
+
+    <div class="tt-card">
+        <form th:action="@{/booking/submit}" method="post" th:object="${bookingRequest}">
+            <h6 class="tt-card-title mb-3"><i class="bi bi-person me-2 text-accent"></i>Passenger Details</h6>
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" th:field="*{fullName}" th:classappend="${#fields.hasErrors('fullName')} ? ' is-invalid'" placeholder="e.g. Maria Ionescu"/>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" th:field="*{email}" th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'" placeholder="you@example.com"/>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                <div class="form-text text-muted">Confirmation is logged to the server console.</div>
+            </div>
+            <hr class="tt-divider"/>
+            <h6 class="tt-card-title mb-3 mt-3"><i class="bi bi-train-front me-2 text-accent"></i>Journey Details</h6>
+            <div class="mb-3">
+                <label class="form-label">Train</label>
+                <select class="form-select" th:field="*{trainId}" th:classappend="${#fields.hasErrors('trainId')} ? ' is-invalid'">
+                    <option value="">Select a train…</option>
+                    <option th:each="t : ${trains}" th:value="${t.id}" th:text="${t.trainNumber + ' — ' + t.name}"></option>
+                </select>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('trainId')}" th:errors="*{trainId}"></div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    <label class="form-label">From</label>
+                    <select class="form-select" th:field="*{originStationId}" th:classappend="${#fields.hasErrors('originStationId')} ? ' is-invalid'">
+                        <option value="">Origin…</option>
+                        <option th:each="s : ${stations}" th:value="${s.id}" th:text="${s.name}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('originStationId')}" th:errors="*{originStationId}"></div>
+                </div>
+                <div class="col-6">
+                    <label class="form-label">To</label>
+                    <select class="form-select" th:field="*{destinationStationId}" th:classappend="${#fields.hasErrors('destinationStationId')} ? ' is-invalid'">
+                        <option value="">Destination…</option>
+                        <option th:each="s : ${stations}" th:value="${s.id}" th:text="${s.name}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('destinationStationId')}" th:errors="*{destinationStationId}"></div>
+                </div>
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-6">
+                    <label class="form-label">Travel Date</label>
+                    <input type="date" class="form-control" th:field="*{travelDate}" th:classappend="${#fields.hasErrors('travelDate')} ? ' is-invalid'"/>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('travelDate')}" th:errors="*{travelDate}"></div>
+                </div>
+                <div class="col-6">
+                    <label class="form-label">Number of Tickets</label>
+                    <input type="number" class="form-control" th:field="*{numberOfTickets}" th:classappend="${#fields.hasErrors('numberOfTickets')} ? ' is-invalid'" min="1" max="10"/>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('numberOfTickets')}" th:errors="*{numberOfTickets}"></div>
+                </div>
+            </div>
+            <div th:if="${availableSeats != null}" class="mb-3 p-3" style="background:var(--tt-surface2);border-radius:8px;font-size:.85rem;">
+                <i class="bi bi-people me-2 text-accent"></i>
+                <span th:text="${availableSeats}"></span> seats available
+                <span th:if="${effectivePrice != null}"> &middot; Price: <strong th:text="${#numbers.formatDecimal(effectivePrice,1,2) + ' RON'}"></strong> per ticket</span>
+            </div>
+            <button type="submit" class="btn btn-tt-primary w-100 py-2"><i class="bi bi-check-circle me-2"></i>Confirm Booking</button>
+        </form>
+    </div>
+    <div class="mt-3 text-center">
+        <a th:href="@{/}" class="btn btn-tt-outline btn-sm"><i class="bi bi-arrow-left me-1"></i>Back to Search</a>
+    </div>
+</div>
+</main>
+<footer th:replace="fragments/nav :: footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

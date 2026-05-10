@@ -1,0 +1,42 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDE
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.eclipse/
+*.classpath
+*.project
+*.settings/
+
+# Spring Boot
+*.log
+logs/
+spring-shell.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# H2 database files (if file-based)
+*.db
+*.mv.db
+*.trace.db
+
+# Environment / secrets
+.env
+application-local.yml
+application-prod.yml

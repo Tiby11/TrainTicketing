@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="fragments/head :: head('Trains')"></head>
+<body>
+<nav th:replace="fragments/nav :: nav('trains')"></nav>
+<main class="flex-grow-1">
+<div class="container my-5">
+    <h2 class="tt-card-title mb-4"><i class="bi bi-train-front me-2 text-accent"></i>All Trains</h2>
+    <div class="row g-4">
+        <div th:each="t : ${trains}" class="col-md-6 col-lg-4">
+            <div class="tt-card h-100">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <h6 class="tt-card-title mb-0" th:text="${t.name}"></h6>
+                        <code class="text-accent" style="font-size:.85rem;" th:text="${t.trainNumber}"></code>
+                    </div>
+                    <span th:if="${t.delayed}" class="tt-badge badge-delayed"><i class="bi bi-clock-history"></i> +<span th:text="${t.delayMinutes}"></span>min</span>
+                    <span th:unless="${t.delayed}" class="tt-badge badge-confirmed"><i class="bi bi-check-circle"></i> On Time</span>
+                </div>
+                <hr class="tt-divider my-2"/>
+                <div th:with="avail=${dynamicPricingService.getAvailableSeats(t.id,t.totalSeats)},occ=${dynamicPricingService.getOccupancyPercent(t.id,t.totalSeats)},surcharge=${dynamicPricingService.isSurchargeActive(t.id,t.totalSeats)},effPrice=${dynamicPricingService.getEffectivePrice(t.id,t.totalSeats,t.basePrice)}">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted" style="font-size:.8rem;">Occupancy</span>
+                        <span style="font-size:.8rem;" th:text="${#numbers.formatDecimal(occ,1,0) + '%'}"></span>
+                    </div>
+                    <div class="occ-track mb-2">
+                        <div class="occ-fill" th:classappend="${occ > 80} ? ' danger'" th:style="'width:' + ${occ} + '%'"></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            <div th:if="${surcharge}">
+                                <span style="text-decoration:line-through;color:var(--tt-muted);font-size:.8rem;" th:text="${#numbers.formatDecimal(t.basePrice,1,2) + ' RON'}"></span>
+                                <div class="fw-bold text-accent" th:text="${#numbers.formatDecimal(effPrice,1,2) + ' RON'}"></div>
+                                <span class="tt-badge badge-surcharge" style="font-size:.68rem;"><i class="bi bi-graph-up"></i> Dynamic +15%</span>
+                            </div>
+                            <div th:unless="${surcharge}">
+                                <div class="fw-bold" th:text="${#numbers.formatDecimal(t.basePrice,1,2) + ' RON'}"></div>
+                                <span class="text-muted" style="font-size:.75rem;">per ticket</span>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <div class="fw-bold" th:text="${avail}"></div>
+                            <div class="text-muted" style="font-size:.75rem;">seats left / <span th:text="${t.totalSeats}"></span></div>
+                        </div>
+                    </div>
+                </div>
+                <a th:href="@{/booking/new(trainId=${t.id})}" class="btn btn-tt-primary w-100 mt-3"><i class="bi bi-ticket-perforated me-1"></i>Book Tickets</a>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+<footer th:replace="fragments/nav :: footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

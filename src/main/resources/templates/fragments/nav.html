@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="nav(activePage)" class="tt-nav d-flex align-items-center justify-content-between">
+    <a class="tt-brand" th:href="@{/}">
+        <i class="bi bi-train-front-fill me-1"></i>Train<span>Ticket</span>
+    </a>
+    <div class="d-flex gap-3 align-items-center">
+        <a class="nav-link" th:href="@{/}"           th:classappend="${activePage == 'home'}       ? ' active'"><i class="bi bi-house me-1"></i>Home</a>
+        <a class="nav-link" th:href="@{/trains}"     th:classappend="${activePage == 'trains'}     ? ' active'"><i class="bi bi-train-front me-1"></i>Trains</a>
+        <a class="nav-link" th:href="@{/booking/lookup}" th:classappend="${activePage == 'mybookings'} ? ' active'"><i class="bi bi-ticket-perforated me-1"></i>My Bookings</a>
+        <a class="nav-link" th:href="@{/admin}"      th:classappend="${activePage == 'admin'}      ? ' active'"><i class="bi bi-gear me-1"></i>Admin</a>
+    </div>
+</nav>
+<footer th:fragment="footer" class="tt-footer">
+    &copy; 2024 TrainTicket RO &mdash; Java Spring Boot &middot; H2 &middot; Thymeleaf &middot; Bootstrap 5
+</footer>
+</body>
+</html>

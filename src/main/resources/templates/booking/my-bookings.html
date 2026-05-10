@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="fragments/head :: head('My Bookings')"></head>
+<body>
+<nav th:replace="fragments/nav :: nav('mybookings')"></nav>
+<main class="flex-grow-1">
+<div class="container my-5">
+    <h2 class="tt-card-title mb-1"><i class="bi bi-ticket-perforated me-2 text-accent"></i>Bookings for</h2>
+    <p class="text-muted mb-4" th:text="${email}"></p>
+    <div th:if="${#lists.isEmpty(bookings)}" class="alert-tt p-4"><i class="bi bi-info-circle me-2"></i>No bookings found for this email address.</div>
+    <div th:unless="${#lists.isEmpty(bookings)}" class="tt-card p-0 overflow-hidden">
+        <table class="tt-table">
+            <thead><tr><th>Reference</th><th>Train</th><th>Route</th><th>Date</th><th>Tickets</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+            <tr th:each="b : ${bookings}">
+                <td><code class="text-accent" th:text="${b.bookingReference}"></code></td>
+                <td th:text="${b.train.trainNumber}"></td>
+                <td><span th:text="${b.originStation.name}"></span> <i class="bi bi-arrow-right mx-1 text-muted"></i> <span th:text="${b.destinationStation.name}"></span></td>
+                <td th:text="${#temporals.format(b.travelDate,'dd MMM yyyy')}"></td>
+                <td th:text="${b.numberOfTickets}"></td>
+                <td class="text-accent fw-bold" th:text="${#numbers.formatDecimal(b.totalPrice,1,2) + ' RON'}"></td>
+                <td><span th:if="${b.status.name() == 'CONFIRMED'}" class="tt-badge badge-confirmed">Confirmed</span><span th:unless="${b.status.name() == 'CONFIRMED'}" class="tt-badge badge-delayed">Cancelled</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-3"><a th:href="@{/booking/lookup}" class="btn btn-tt-outline btn-sm"><i class="bi bi-arrow-left me-1"></i>Search Again</a></div>
+</div>
+</main>
+<footer th:replace="fragments/nav :: footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

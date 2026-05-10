@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${pageTitle} + ' – TrainTicket RO'">TrainTicket RO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --tt-bg: #0d1117; --tt-surface: #161b22; --tt-surface2: #1e2530;
+            --tt-border: #30363d; --tt-accent: #f0a500; --tt-accent2: #e05c00;
+            --tt-text: #e6edf3; --tt-muted: #8b949e; --tt-success: #3fb950;
+            --tt-danger: #f85149; --tt-info: #58a6ff; --tt-radius: 10px;
+        }
+        body { background:var(--tt-bg); color:var(--tt-text); font-family:'DM Sans',sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+        .tt-nav { background:var(--tt-surface); border-bottom:1px solid var(--tt-border); padding:.75rem 1.5rem; }
+        .tt-brand { font-family:'Syne',sans-serif; font-weight:800; font-size:1.35rem; color:var(--tt-accent)!important; text-decoration:none; }
+        .tt-brand span { color:var(--tt-text); }
+        .nav-link { color:var(--tt-muted)!important; font-weight:500; transition:color .15s; }
+        .nav-link:hover,.nav-link.active { color:var(--tt-accent)!important; }
+        .tt-card { background:var(--tt-surface); border:1px solid var(--tt-border); border-radius:var(--tt-radius); padding:1.5rem; }
+        .tt-card-title { font-family:'Syne',sans-serif; font-weight:700; color:var(--tt-text); }
+        .btn-tt-primary { background:var(--tt-accent); border:none; color:#0d1117; font-weight:700; border-radius:6px; }
+        .btn-tt-primary:hover { background:var(--tt-accent2); color:#fff; }
+        .btn-tt-outline { border:1px solid var(--tt-border); color:var(--tt-muted); background:transparent; border-radius:6px; }
+        .btn-tt-outline:hover { border-color:var(--tt-accent); color:var(--tt-accent); }
+        .form-control,.form-select { background:var(--tt-surface2)!important; border:1px solid var(--tt-border)!important; color:var(--tt-text)!important; border-radius:6px; }
+        .form-control:focus,.form-select:focus { border-color:var(--tt-accent)!important; box-shadow:0 0 0 3px rgba(240,165,0,.15)!important; }
+        .form-label { color:var(--tt-muted); font-size:.85rem; font-weight:500; text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+        .tt-table { width:100%; border-collapse:collapse; }
+        .tt-table th { background:var(--tt-surface2); color:var(--tt-muted); font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; padding:.65rem 1rem; border-bottom:1px solid var(--tt-border); }
+        .tt-table td { padding:.75rem 1rem; border-bottom:1px solid var(--tt-border); vertical-align:middle; }
+        .tt-table tr:last-child td { border-bottom:none; }
+        .tt-table tr:hover td { background:rgba(255,255,255,.02); }
+        .tt-badge { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:20px; font-size:.75rem; font-weight:600; }
+        .badge-confirmed { background:rgba(63,185,80,.15); color:var(--tt-success); border:1px solid rgba(63,185,80,.3); }
+        .badge-delayed   { background:rgba(240,165,0,.15);  color:var(--tt-accent);   border:1px solid rgba(240,165,0,.3); }
+        .badge-surcharge { background:rgba(224,92,0,.15);   color:#ff8c42;            border:1px solid rgba(224,92,0,.3); }
+        .badge-direct    { background:rgba(88,166,255,.15); color:var(--tt-info);     border:1px solid rgba(88,166,255,.3); }
+        .alert-tt         { background:rgba(240,165,0,.1);  border:1px solid rgba(240,165,0,.3); color:var(--tt-text); border-radius:var(--tt-radius); }
+        .alert-tt-danger  { background:rgba(248,81,73,.1);  border:1px solid rgba(248,81,73,.3); color:var(--tt-text); border-radius:var(--tt-radius); }
+        .alert-tt-success { background:rgba(63,185,80,.1);  border:1px solid rgba(63,185,80,.3); color:var(--tt-text); border-radius:var(--tt-radius); }
+        .tt-divider { border-color:var(--tt-border); opacity:1; }
+        .text-muted  { color:var(--tt-muted)!important; }
+        .text-accent { color:var(--tt-accent)!important; }
+        .text-success{ color:var(--tt-success)!important; }
+        .text-danger { color:var(--tt-danger)!important; }
+        .tt-hero { background:linear-gradient(135deg,#0d1117 0%,#161b22 50%,#1a1200 100%); border-bottom:1px solid var(--tt-border); padding:4rem 0 3rem; }
+        .tt-hero-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2.2rem,5vw,3.5rem); line-height:1.05; letter-spacing:-.03em; }
+        .tt-hero-title em { font-style:normal; color:var(--tt-accent); }
+        .stat-box { background:var(--tt-surface2); border:1px solid var(--tt-border); border-radius:var(--tt-radius); padding:1.25rem 1.5rem; text-align:center; }
+        .stat-box .stat-value { font-family:'Syne',sans-serif; font-weight:800; font-size:2rem; color:var(--tt-accent); }
+        .stat-box .stat-label { font-size:.78rem; color:var(--tt-muted); text-transform:uppercase; letter-spacing:.06em; }
+        .journey-card { background:var(--tt-surface); border:1px solid var(--tt-border); border-radius:var(--tt-radius); padding:1.25rem 1.5rem; transition:border-color .15s; }
+        .journey-card:hover { border-color:var(--tt-accent); }
+        .journey-time { font-family:'Syne',sans-serif; font-weight:700; font-size:1.4rem; }
+        .occ-track { height:8px; background:var(--tt-border); border-radius:4px; overflow:hidden; }
+        .occ-fill  { height:100%; border-radius:4px; background:var(--tt-accent); transition:width .5s; }
+        .occ-fill.danger { background:var(--tt-danger); }
+        .tt-footer { border-top:1px solid var(--tt-border); padding:1.5rem; text-align:center; color:var(--tt-muted); font-size:.82rem; margin-top:auto; }
+        .modal-content { background:var(--tt-surface)!important; border:1px solid var(--tt-border)!important; color:var(--tt-text)!important; }
+        .modal-header,.modal-footer { border-color:var(--tt-border)!important; }
+    </style>
+</head>
+</html>
